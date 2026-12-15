@@ -350,7 +350,7 @@ def setup_cli_parser(parser: argparse.ArgumentParser) -> None:
     p_export.set_defaults(func=cmd_export)
 
     # mcp
-    p_mcp = subs.add_parser("mcp", help="Serve the artifact tools over stdio MCP (for Claude Code)")
+    p_mcp = subs.add_parser("mcp", help="Serve the artifact tools over stdio MCP")
     p_mcp.set_defaults(func=cmd_mcp)
 
 

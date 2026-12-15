@@ -34,7 +34,7 @@ def test_create_description_is_mcp_specific_and_hermes_untouched():
 
 def test_rules_notice_comes_from_the_skill_section():
     notice = mcp_server.rules_notice()
-    assert "**Claude Code (MCP):**" in notice and "**Hermes:**" in notice and "html_file" in notice
+    assert "**MCP clients:**" in notice and "**Hermes:**" in notice and "html_file" in notice
     assert "## " not in notice  # the section body only, not the next heading
 
 
@@ -146,7 +146,7 @@ def test_stdio_round_trip(tmp_path):
     assert len(by_id[2]["result"]["tools"]) == len(tools.TOOLS)
     assert by_id[3]["result"]["isError"] is True
     first, second = by_id[3]["result"]["content"], by_id[6]["result"]["content"]
-    assert len(first) == 2 and "Agent rules" not in first[1]["text"] and "Claude Code (MCP)" in first[1]["text"]
+    assert len(first) == 2 and "Agent rules" not in first[1]["text"] and "MCP clients" in first[1]["text"]
     assert len(second) == 1  # the rules are shown once per process
     assert "live-artifacts://skills/design" in by_id[1]["result"]["instructions"]
     assert "{work_dir}" not in by_id[1]["result"]["instructions"]

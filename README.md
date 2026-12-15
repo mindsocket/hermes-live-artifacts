@@ -53,16 +53,31 @@ The agent is also given two skills, `live-artifacts:capabilities` and `live-arti
     hermes live-artifacts export <id> [--out <file.json>]
     hermes live-artifacts mcp
 
-## Claude Code
+## MCP clients (Claude Code, Antigravity, ...)
 
-`hermes live-artifacts mcp` serves the artifact tools over stdio MCP, so Claude Code on the same machine can create, read and
-update artifacts in the same store as Hermes. The gateway listener must be running to open the links. Add it with:
+`hermes live-artifacts mcp` serves the artifact tools over stdio MCP, so any local MCP client on the same machine can create, read and
+update artifacts in the same store as Hermes. The gateway listener must be running to open the links.
+
+**Claude Code:**
 
     claude mcp add live-artifacts -- hermes live-artifacts mcp
 
-Use `hermes -p <profile> live-artifacts mcp` for a non-default profile (the plugin must be installed in that profile). The
+**Antigravity** (add to `~/.gemini/config/mcp_config.json`; use the full path to `hermes` if `~/.local/bin` is not in the server's `PATH`):
+
+```json
+{
+  "mcpServers": {
+    "live-artifacts": {
+      "command": "/path/to/hermes",
+      "args": ["live-artifacts", "mcp"]
+    }
+  }
+}
+```
+
+Use `hermes -p <profile> live-artifacts mcp` (or `"args": ["-p", "<profile>", "live-artifacts", "mcp"]`) for a non-default profile (the plugin must be installed in that profile). The
 skills are served as MCP resources (`live-artifacts://skills/capabilities`, `live-artifacts://skills/design`), and the first tool result of each session carries the capabilities skill's
-`## Agent rules` section, so the agent gets the short list of what to do without having to fetch a resource. Claude Code is not pushed a notice when a page is submitted: tell it you are
+`## Agent rules` section, so the agent gets the short list of what to do without having to fetch a resource. MCP clients are not pushed a notice when a page is submitted: tell the agent you are
 done and it re-reads the artifact. Needs `mcp` 2.x, which the Hermes Python provides; the server never starts the HTTP listener,
 whatever `listen_process` is set to. `live_artifact_export` over MCP always writes to the exports directory (no custom `path`).
 
@@ -103,7 +118,7 @@ Pages can call MCP tools only after you list the servers under `plugins.entries.
 - `live_artifact_read/create/update` tools can read/write page HTML files in Hermes' defined and managed scratch dir.
 - Runs a long-lived HTTP listener inside the Hermes gateway process (default `127.0.0.1:47318`; see Configuration for
   binding it to your tailnet). It serves pages and takes input from whoever holds a link.
-- `hermes live-artifacts mcp` is a stdio server started by an MCP client such as Claude Code. It opens no port and shares the
+- `hermes live-artifacts mcp` is a stdio server started by an MCP client such as Claude Code or Antigravity. It opens no port and shares the
   SQLite file with the gateway.
 - Runs one subprocess, only when `listen_host` is `tailscale`: `tailscale ip -4`, to learn this node's tailnet address.
 - Pages run in a sandboxed frame and can reach MCP tools only through the allowlist above.

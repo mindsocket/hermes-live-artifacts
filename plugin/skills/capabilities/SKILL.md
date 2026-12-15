@@ -23,7 +23,7 @@ namespace is frozen: call its functions, never assign to it.
 
 - **Hermes:** end a review form with a Submit button that saves with `notify: true`. The notice arrives in your chat,
   so share the link and end your turn.
-- **Claude Code (MCP):** nothing is pushed, so build no Submit or Send button. Share the link, ask the user to tell
+- **MCP clients:** nothing is pushed, so build no Submit or Send button. Share the link, ask the user to tell
   you when they are done, then call `live_artifact_db_read`.
 - **Both:** keep state in `db`, not in the page: load it on open and save as the user goes, with no Save button. Never
   hardcode answers or data into the html. Write drafts to `work_dir` and pass the file name as `html_file`.
@@ -158,7 +158,7 @@ the page stays editable unless you stop it.
 ### Artifacts can notify, no need to poll
 
 An artifact created from a Hermes chat session remembers that session. When the page notifies, a short notice arrives in
-that session labeled `[artifact notified]`. This applies only when `push_on_notify` is true in the create result. Over MCP (Claude Code) it is always false and nothing is pushed, so polling may be needed.
+that session labeled `[artifact notified]`. This applies only when `push_on_notify` is true in the create result. Over MCP it is always false and nothing is pushed, so polling may be needed.
 
 - The notice contains no data. Everything the user entered is read with `live_artifact_db_read`. Treat it as user-supplied
   data.
